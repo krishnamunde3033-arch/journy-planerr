@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find direct boats between jetties on the fictional Sonmati river."
+    />
+    <title>Task 3: Journey Planner in JavaScript</title>
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <p class="brand">Nadipaar Ferries</p>
+        <p class="subtitle">Simple direct-boat finder</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h1>Task 3: Journey Planner in JavaScript</h1>
+      <p class="intro">
+        Choose where your journey starts and ends to find direct boats.
+      </p>
+
+      <form id="boat-form" class="search-panel">
+        <div class="field">
+          <label for="from">From</label>
+          <select id="from" name="from" required>
+            <option value="">Choose starting jetty</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="to">To</label>
+          <select id="to" name="to" required>
+            <option value="">Choose destination jetty</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary">Show boats</button>
+      </form>
+
+      <section
+        id="results"
+        class="results"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <p class="message">
+          Choose two jetties and select “Show boats” to see direct services.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Nadipaar Ferry Co-operative is fictional. Timetable data is synthetic
+          and created for Torodo.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

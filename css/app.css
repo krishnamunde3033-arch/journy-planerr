@@ -1,0 +1,41 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #24172d;
+  background: #faf7fc;
+  line-height: 1.5;
+  --plum: #3b1f4a;
+  --soft: #efe6f5;
+  --line: #d9d0e0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+.wrap { width: min(100% - 2rem, 54rem); margin-inline: auto; }
+.site-header { background: var(--plum); color: white; padding: 1rem 0; }
+.brand { margin: 0; font-size: 1.2rem; font-weight: 750; }
+.subtitle { margin: .1rem 0 0; opacity: .85; }
+h1 { margin: 1.7rem 0 .35rem; line-height: 1.2; }
+.intro { margin-top: 0; color: #5d5468; }
+.search-panel { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; padding: 1.25rem; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.field { display: flex; flex-direction: column; gap: .4rem; }
+label { font-weight: 700; }
+select, button { width: 100%; min-height: 48px; padding: .65rem .75rem; border: 1px solid #887b91; border-radius: 8px; background: white; color: #24172d; font: inherit; font-size: 1rem; }
+button { cursor: pointer; font-weight: 700; }
+button.primary { background: var(--plum); color: white; border-color: var(--plum); }
+button:hover { filter: brightness(.94); }
+:focus-visible { outline: 3px solid #e0674f; outline-offset: 3px; }
+.results { margin: 1.5rem 0 2.5rem; }
+.results h2 { font-size: 1.25rem; }
+.boat-card, .message { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: .8rem 0; }
+.boat-card h3 { margin: 0 0 .3rem; }
+.boat-card p { margin: .35rem 0; }
+.times { font-size: 1.2rem; font-weight: 750; color: var(--plum); }
+.trip-id { color: #62596b; font-size: .85rem; overflow-wrap: anywhere; }
+.error { border-color: #b42318; }
+.site-footer { color: #5d5468; font-size: .9rem; padding-bottom: 1.5rem; }
+
+@media (max-width: 600px) {
+  .search-panel { grid-template-columns: 1fr; gap: .85rem; padding: 1rem; }
+  h1 { font-size: 1.65rem; }
+  .wrap { width: min(100% - 1.25rem, 54rem); }
+}
