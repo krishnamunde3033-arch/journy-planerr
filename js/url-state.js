@@ -1,22 +1,20 @@
-// url-state.js - keep the search in the address bar (rule U2 in docs/ui-requirements.md).
-// Both functions are pure, so the tests can call them without a browser.
-
-/**
- * Read from, to, date and time from a search string such as
- * "?from=BHG&to=KTG&date=2027-01-15&time=07:00".
- * Return an object with exactly those four keys (a missing one becomes ""),
- * or null if none of the four is present.
- */
+// url-state.js
 export function readQuery(search) {
-  // TODO
-  return null;
+  if (!search) return null;
+  const p = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);
+  const keys = ['from', 'to', 'date', 'time'];
+  if (!keys.some((k) => p.has(k))) return null;
+  return Object.fromEntries(keys.map((k) => [k, p.get(k) || '']));
 }
-
-/**
- * Build the search string, always in the order from, to, date, time:
- * {from:"BHG", to:"KTG", date:"2027-01-15", time:"07:00"} -> "?from=BHG&to=KTG&date=2027-01-15&time=07:00"
- */
 export function toSearch(query) {
-  // TODO
-  return '';
+  const keys = ['from', 'to', 'date', 'time'];
+  const parts = keys
+    .filter(
+      (k) => query[k] !== undefined && query[k] !== null && query[k] !== '',
+    )
+    .map(
+      (k) =>
+        `${encodeURIComponent(k)}=${encodeURIComponent(query[k]).replace(/%3A/gi, ':')}`,
+    );
+  return parts.length ? `?${parts.join('&')}` : '';
 }

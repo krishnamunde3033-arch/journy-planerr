@@ -18,7 +18,8 @@ async function loadNetwork() {
     results.innerHTML = '';
     const message = document.createElement('p');
     message.className = 'message error';
-    message.textContent = 'The boat data could not be loaded. Run the project using a local web server and try again.';
+    message.textContent =
+      'The boat data could not be loaded. Run the project using a local web server and try again.';
     results.append(message);
     console.error(error);
   }
@@ -41,13 +42,17 @@ function timeToMinutes(time) {
 }
 
 function findDirectBoats(fromCode, toCode) {
-  const routeNames = new Map(networkData.routes.map(route => [route.id, route.name]));
-  const serviceLabels = new Map(networkData.services.map(service => [service.id, service.label]));
+  const routeNames = new Map(
+    networkData.routes.map((route) => [route.id, route.name]),
+  );
+  const serviceLabels = new Map(
+    networkData.services.map((service) => [service.id, service.label]),
+  );
   const matches = [];
 
   for (const trip of networkData.trips) {
-    const fromIndex = trip.stops.findIndex(stop => stop.jetty === fromCode);
-    const toIndex = trip.stops.findIndex(stop => stop.jetty === toCode);
+    const fromIndex = trip.stops.findIndex((stop) => stop.jetty === fromCode);
+    const toIndex = trip.stops.findIndex((stop) => stop.jetty === toCode);
 
     // The destination must appear after the starting jetty on the same trip.
     if (fromIndex === -1 || toIndex === -1 || fromIndex >= toIndex) {
@@ -67,12 +72,12 @@ function findDirectBoats(fromCode, toCode) {
       departure,
       arrival,
       route: routeNames.get(trip.route) || trip.route,
-      days: serviceLabels.get(trip.service) || 'Operating days not listed'
+      days: serviceLabels.get(trip.service) || 'Operating days not listed',
     });
   }
 
-  return matches.sort((a, b) =>
-    timeToMinutes(a.departure) - timeToMinutes(b.departure)
+  return matches.sort(
+    (a, b) => timeToMinutes(a.departure) - timeToMinutes(b.departure),
   );
 }
 
@@ -82,7 +87,8 @@ function showResults(fromCode, toCode) {
   if (fromCode === toCode) {
     const message = document.createElement('p');
     message.className = 'message';
-    message.textContent = 'Your starting point and destination are the same. Please choose two different jetties.';
+    message.textContent =
+      'Your starting point and destination are the same. Please choose two different jetties.';
     results.append(message);
     return;
   }
@@ -124,7 +130,7 @@ function showResults(fromCode, toCode) {
   }
 }
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (!networkData) return;
   showResults(fromSelect.value, toSelect.value);

@@ -1,29 +1,21 @@
-// calendar.js - which services and trips run on a date.
-// Read rules R3 and R5 in docs/planner-rules.md before you change anything here.
-
-/** Monday = 0, Tuesday = 1 ... Sunday = 6, for a "YYYY-MM-DD" date. */
+// calendar.js - service and alert rules.
 export function weekdayIndex(dateStr) {
-  return new Date(dateStr).getDay();
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
 }
-
-/** The ids of the services that run on dateStr, as a Set. */
 export function activeServices(network, dateStr) {
   const i = weekdayIndex(dateStr);
-  const active = new Set();
-  for (const service of network.services) {
-    if (service.days[i] === 1) active.add(service.id);
+  const active = new Set((network.services || []).filter(s => s.days[i] === 1).map(s => s.id));
+  const ex = (network.service_exceptions || []).find(x => x.date === dateStr);
+  if (ex) {
+    for (const id of ex.remove || []) active.delete(id);
+    for (const id of ex.add || []) active.add(id);
   }
   return active;
 }
-
-/** true if an alert of type "cancellation" cancels this trip on this date. */
 export function isCancelled(alerts, tripId, dateStr) {
-  // TODO
-  return false;
+  return ((alerts && alerts.alerts) || alerts || []).some(a => a.type === 'cancellation' && (a.trip_ids || []).includes(tripId) && (a.dates || []).includes(dateStr));
 }
-
-/** true if the jetty is closed on this date ("from" and "to" are both inclusive). */
 export function isJettyClosed(alerts, jettyCode, dateStr) {
-  // TODO
-  return false;
+  return ((alerts && alerts.alerts) || alerts || []).some(a => a.type === 'jetty_closed' && a.jetty === jettyCode && dateStr >= a.from && dateStr <= a.to);
 }
